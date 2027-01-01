@@ -4,97 +4,146 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
   <meta name="theme-color" content="#166534" />
-  <title>Khoán Chiều — Trợ lý Hội thoại Giọng nói</title>
+  <title>Khoán Chiều — Báo cáo Vườn Cây</title>
   <style>
     :root {
-      --primary: #166534; --primary-light: #dcfce7;
-      --voice: #6d28d9; --voice-light: #f3e8ff;
-      --warn: #b45309; --danger: #b91c1c;
+      --primary: #166534; --primary-dark: #14532d; --primary-light: #dcfce7;
+      --blue: #1d4ed8; --warn: #d97706; --danger: #dc2626;
       --bg: #f1f5f9; --card: #ffffff;
       --text: #0f172a; --muted: #475569; --border: #cbd5e1;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg); color: var(--text); font-size: 16px; padding-bottom: 88px;
+      background: var(--bg); color: var(--text); font-size: 16px; padding-bottom: 155px;
     }
     header {
-      background: var(--primary); color: #fff; padding: 14px 16px;
-      position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 6px rgba(0,0,0,0.16);
+      background: var(--primary); color: #fff; padding: 13px 16px;
+      position: sticky; top: 0; z-index: 30; box-shadow: 0 2px 8px rgba(0,0,0,0.16);
       display: flex; justify-content: space-between; align-items: center;
     }
     header h1 { margin: 0; font-size: 17px; }
     header small { display: block; font-size: 13px; opacity: 0.92; margin-top: 2px; }
     .btn-logout {
-      background: rgba(255,255,255,0.2); color: #fff; border: none;
+      background: rgba(255,255,255,0.22); color: #fff; border: none;
       padding: 8px 12px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer;
     }
-    .container { max-width: 620px; margin: 0 auto; padding: 12px; }
+    .container { max-width: 620px; margin: 0 auto; padding: 10px 12px; }
     .card {
-      background: var(--card); border-radius: 16px; padding: 16px;
-      margin-bottom: 14px; box-shadow: 0 1px 5px rgba(0,0,0,0.08);
+      background: var(--card); border-radius: 16px; padding: 14px;
+      margin-bottom: 12px; box-shadow: 0 1px 5px rgba(0,0,0,0.07);
     }
+    .sec-label { font-weight: 800; font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.3px; margin: 0 0 8px; }
     label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 15px; }
     select, input {
       width: 100%; padding: 13px 14px; font-size: 17px; border: 1.5px solid var(--border);
-      border-radius: 10px; background: #fff; margin-bottom: 12px; color: var(--text);
+      border-radius: 10px; background: #fff; margin-bottom: 10px; color: var(--text);
     }
+    select:focus, input:focus { outline: none; border-color: var(--primary); }
     .btn {
       width: 100%; padding: 15px; font-size: 17px; font-weight: 800;
       border: none; border-radius: 12px; cursor: pointer; display: flex;
       align-items: center; justify-content: center; gap: 8px;
     }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-voice {
-      background: linear-gradient(135deg, #7c3aed, #2563eb); color: #fff;
-      box-shadow: 0 6px 18px rgba(124,58,237,0.35); margin-bottom: 12px; font-size: 18px;
-    }
     .btn-warn { background: var(--warn); color: #fff; }
     .btn-outline { background: #fff; color: var(--primary); border: 2px solid var(--primary); }
     .btn-sm {
-      padding: 8px 12px; font-size: 14px; font-weight: 700; border-radius: 8px;
-      border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+      padding: 9px 12px; font-size: 14px; font-weight: 800; border-radius: 10px;
+      border: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
     }
     .btn:disabled { opacity: 0.5; }
-    .pill-group { display: flex; gap: 8px; margin-bottom: 12px; }
+
+    /* LƯỚI NÚT CÔNG VIỆC TO RÕ (KHÔNG DÙNG DROPDOWN NHỎ) */
+    .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .work-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    .w-btn {
+      padding: 12px 6px; border-radius: 12px; border: 2px solid var(--border);
+      background: #fff; color: var(--text); font-weight: 800; font-size: 14px;
+      display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer;
+    }
+    .w-btn span.wic { font-size: 22px; }
+    .w-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 3px 10px rgba(22,101,52,0.28); }
+
+    /* KHUNG GIỜ & LỌC PHIÊN A/B/C/D */
+    .pill-row { display: flex; gap: 6px; margin-bottom: 10px; overflow-x: auto; }
     .pill {
-      flex: 1; text-align: center; padding: 11px 6px; border-radius: 10px;
-      border: 1.5px solid var(--border); background: #fff; font-weight: 700; font-size: 15px; cursor: pointer;
+      flex: 1; min-width: 58px; text-align: center; padding: 10px 6px; border-radius: 10px;
+      border: 1.5px solid var(--border); background: #fff; font-weight: 800; font-size: 14px; cursor: pointer;
     }
-    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .pc-item {
-      display: flex; flex-direction: column; padding: 12px;
-      border: 1.5px solid var(--border); border-radius: 12px; margin-bottom: 8px;
-      background: #fff; cursor: pointer;
+    .pill.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .pill.phien.active { background: var(--blue); border-color: var(--blue); }
+
+    /* THẺ PHẦN CÂY 1 CHẠM */
+    .pc-card {
+      border: 2px solid #e2e8f0; border-radius: 14px; padding: 12px;
+      margin-bottom: 10px; background: #fff; transition: all 0.12s;
     }
-    .pc-item.checked { border-color: var(--primary); background: var(--primary-light); }
-    .pc-qty {
-      width: 82px !important; margin: 0 !important; padding: 8px !important;
-      text-align: right; font-weight: 800; font-size: 16px !important;
+    .pc-card.selected { border-color: var(--primary); background: #f0fdf4; box-shadow: 0 2px 8px rgba(22,101,52,0.12); }
+    .pc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .pc-name { font-size: 17px; font-weight: 800; color: var(--text); }
+    .pc-meta { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .q-btns { display: grid; grid-template-columns: 1.25fr 1fr 0.85fr 1fr; gap: 6px; }
+    .q-btn {
+      padding: 11px 4px; border-radius: 10px; border: 1.5px solid var(--border);
+      background: #f8fafc; color: var(--text); font-weight: 800; font-size: 13px; cursor: pointer; text-align: center;
     }
+    .q-btn.on-full { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .q-btn.on-part { background: var(--warn); color: #fff; border-color: var(--warn); }
+    .q-btn.on-custom { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .custom-qty-box {
+      margin-top: 10px; padding-top: 10px; border-top: 1px dashed #94a3b8;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .step-btn {
+      width: 44px; height: 44px; border-radius: 10px; border: 1.5px solid var(--border);
+      background: #fff; font-size: 22px; font-weight: 800; cursor: pointer; color: var(--text);
+    }
+    .qty-inp {
+      flex: 1; margin: 0 !important; text-align: center; font-size: 20px !important;
+      font-weight: 800; padding: 8px !important;
+    }
+    .rem-line { margin-top: 7px; font-size: 13px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+
+    /* THANH GỬI BÁO CÁO NỔI NGAY DƯỚI NGÓN CÁI */
+    .floating-submit {
+      position: fixed; bottom: 68px; left: 0; right: 0; z-index: 35;
+      padding: 8px 12px; background: rgba(15,23,42,0.95);
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.22);
+      display: flex; align-items: center; gap: 10px; max-width: 620px; margin: 0 auto;
+    }
+    .floating-submit .info { flex: 1; color: #fff; line-height: 1.25; }
+    .floating-submit .info b { font-size: 16px; color: #4ade80; display: block; }
+    .floating-submit .info small { font-size: 12px; color: #cbd5e1; }
+    .floating-submit .go-btn {
+      background: #16a34a; color: #fff; border: none; border-radius: 12px;
+      padding: 13px 18px; font-size: 16px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .floating-submit .clr-btn {
+      background: #334155; color: #fff; border: none; border-radius: 10px;
+      padding: 12px 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+
     .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; }
     .badge-ok { background: #dcfce7; color: #166534; }
     .badge-wait { background: #fef3c7; color: #92400e; }
     .badge-empty { background: #fee2e2; color: #991b1b; }
-    .summary-bar {
-      background: #0f172a; color: #fff; border-radius: 12px; padding: 12px 14px;
-      margin-bottom: 10px; display: flex; justify-content: space-between; font-weight: 700;
-    }
     .nav {
-      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
-      border-top: 1px solid var(--border); display: flex; z-index: 30;
+      position: fixed; bottom: 0; left: 0; right: 0; background: #fff; height: 68px;
+      border-top: 1px solid var(--border); display: flex; z-index: 40;
     }
     .nav button {
-      flex: 1; border: none; background: transparent; padding: 9px 2px;
-      font-size: 12px; font-weight: 700; color: var(--muted);
-      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
+      flex: 1; border: none; background: transparent; padding: 8px 2px;
+      font-size: 12px; font-weight: 800; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; cursor: pointer;
     }
     .nav button span.ic { font-size: 22px; }
-    .nav button.active { color: var(--primary); background: #f0fdf4; }
+    .nav button.active { color: var(--primary); background: #f0fdf4; border-top: 3px solid var(--primary); }
     .toast {
-      position: fixed; top: 72px; left: 50%; transform: translateX(-50%);
+      position: fixed; top: 70px; left: 50%; transform: translateX(-50%);
       background: #0f172a; color: #fff; padding: 12px 18px; border-radius: 12px;
       font-weight: 700; font-size: 15px; z-index: 120; display: none; max-width: 92%; text-align: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
     }
     .hidden { display: none !important; }
     .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
@@ -109,71 +158,6 @@
     .entry-card { border: 1.5px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #fff; }
     .btn-edit { background: #dbeafe; color: #1e40af; }
     .btn-del { background: #fee2e2; color: #991b1b; }
-
-    /* HỘI THOẠI GIỌNG NÓI THẬT (FULL-SCREEN CONVERSATION UI) */
-    .voice-overlay {
-      position: fixed; inset: 0; background: #0f172a; color: #fff; z-index: 80;
-      display: flex; flex-direction: column;
-    }
-    .voice-header {
-      padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
-      border-bottom: 1px solid rgba(255,255,255,0.12);
-    }
-    .chat-log {
-      flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px;
-    }
-    .bubble {
-      max-width: 86%; padding: 12px 15px; border-radius: 16px; font-size: 16px; line-height: 1.45;
-      animation: fadeUp 0.2s ease;
-    }
-    .bubble.bot {
-      align-self: flex-start; background: #1e293b; color: #f8fafc;
-      border-bottom-left-radius: 4px; border: 1px solid rgba(255,255,255,0.1);
-    }
-    .bubble.user {
-      align-self: flex-end; background: #7c3aed; color: #fff;
-      border-bottom-right-radius: 4px; font-weight: 700;
-    }
-    .bubble.hint {
-      align-self: center; background: rgba(124,58,237,0.22); color: #e9d5ff;
-      font-size: 13px; text-align: center; border-radius: 10px; padding: 8px 12px;
-    }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    .voice-chips {
-      padding: 8px 14px; display: flex; gap: 8px; overflow-x: auto;
-      border-top: 1px solid rgba(255,255,255,0.08);
-    }
-    .vchip {
-      flex-shrink: 0; padding: 10px 14px; border-radius: 999px; border: 1.5px solid #64748b;
-      background: #1e293b; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;
-    }
-    .vchip:active { background: #16a34a; border-color: #16a34a; }
-    .voice-dock {
-      padding: 16px; background: #020617; display: flex; flex-direction: column; align-items: center; gap: 10px;
-    }
-    .orb-btn {
-      width: 88px; height: 88px; border-radius: 50%; border: none; color: #fff; font-size: 36px;
-      background: linear-gradient(135deg, #7c3aed, #2563eb); cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 0 0 0 rgba(124,58,237,0.6);
-    }
-    .orb-btn.listening {
-      background: linear-gradient(135deg, #ef4444, #f97316);
-      animation: orbPulse 1.15s infinite;
-    }
-    .orb-btn.speaking {
-      background: linear-gradient(135deg, #10b981, #059669);
-      animation: orbSpeak 1.4s infinite;
-    }
-    @keyframes orbPulse {
-      0% { box-shadow: 0 0 0 0 rgba(239,68,68,0.65); transform: scale(1); }
-      70% { box-shadow: 0 0 0 24px rgba(239,68,68,0); transform: scale(1.07); }
-      100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); transform: scale(1); }
-    }
-    @keyframes orbSpeak {
-      0%,100% { box-shadow: 0 0 0 6px rgba(16,185,129,0.35); }
-      50% { box-shadow: 0 0 0 18px rgba(16,185,129,0.1); }
-    }
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(15,23,42,0.72);
       z-index: 90; display: flex; align-items: flex-end; justify-content: center; padding: 10px;
@@ -198,9 +182,9 @@
   <!-- ĐĂNG NHẬP -->
   <div id="viewLogin" class="container">
     <div class="card">
-      <h2 style="margin-top:0;font-size:20px;">Đăng nhập Tổ trưởng</h2>
-      <p style="color:var(--muted);margin-top:0;">Chỉ cần chọn Tổ và nhập Mã PIN 1 lần, máy tự nhớ cho các lần sau.</p>
-      <label>Chọn Tổ</label>
+      <h2 style="margin-top:0;font-size:21px;">Đăng nhập Tổ trưởng</h2>
+      <p style="color:var(--muted);margin-top:0;">Chỉ cần chọn Tổ và nhập Mã PIN 1 lần đầu, điện thoại sẽ tự nhớ.</p>
+      <label>Chọn Tổ của bạn</label>
       <select id="loginTeam"></select>
       <label>Mã PIN (4 số)</label>
       <input id="loginPin" type="tel" inputmode="numeric" maxlength="6" placeholder="Ví dụ: 1111" />
@@ -210,73 +194,97 @@
 
   <!-- APP CHÍNH -->
   <div id="viewApp" class="container hidden">
-    <button class="btn btn-voice" onclick="startConversation()">
-      🎙️ NÓI CHUYỆN BÁO CÁO (HỘI THOẠI RẢNH TAY)
-    </button>
 
-    <!-- TAB 1: KHOÁN CHIỀU -->
+    <!-- TAB 1: KHOÁN CHIỀU (CHẠM NÚT TO 1 CHẠM — KHÔNG CẦN GÕ!) -->
     <section id="tabKC">
       <div class="card">
-        <label>1. Khung báo cáo</label>
-        <div class="pill-group" id="khungPills">
-          <div class="pill" data-v="Sáng" onclick="pickKhung(this)">Sáng</div>
-          <div class="pill" data-v="KH chiều" onclick="pickKhung(this)">KH chiều</div>
-          <div class="pill" data-v="KQ chiều" onclick="pickKhung(this)">KQ chiều</div>
+        <div class="sec-label">1. Khung báo cáo</div>
+        <div class="pill-row" id="khungPills">
+          <div class="pill" data-v="Sáng" onclick="pickKhung(this)">☀️ Sáng</div>
+          <div class="pill" data-v="KH chiều" onclick="pickKhung(this)">📝 KH chiều</div>
+          <div class="pill" data-v="KQ chiều" onclick="pickKhung(this)">✅ KQ chiều</div>
         </div>
-        <label>2. Công việc khoán chiều</label>
-        <select id="kcWork" onchange="renderPhanCayList()"></select>
-        <label>3. Tìm nhanh công nhân / mã phần / lô</label>
-        <input id="kcSearch" type="text" placeholder="Gõ tên CN hoặc mã phần..." oninput="renderPhanCayList()" />
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <label style="margin:0;">
+
+        <div class="sec-label">2. Chạm chọn Công việc</div>
+        <div class="work-grid" id="kcWorkGrid"></div>
+
+        <div class="sec-label">3. Lọc nhanh theo Phiên hoặc tìm tên</div>
+        <div class="pill-row" id="phienPills">
+          <div class="pill phien active" data-p="ALL" onclick="pickPhien(this)">Tất cả</div>
+          <div class="pill phien" data-p="A" onclick="pickPhien(this)">Phiên A</div>
+          <div class="pill phien" data-p="B" onclick="pickPhien(this)">Phiên B</div>
+          <div class="pill phien" data-p="C" onclick="pickPhien(this)">Phiên C</div>
+          <div class="pill phien" data-p="D" onclick="pickPhien(this)">Phiên D</div>
+        </div>
+
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
+          <input id="kcSearch" type="text" placeholder="🔍 Tìm tên công nhân, mã phần, lô..." oninput="renderPhanCayList()" style="margin:0;flex:1;" />
+          <select id="kcLoFilter" onchange="renderPhanCayList()" style="margin:0;width:115px;padding:13px 8px;font-size:15px;font-weight:700;">
+            <option value="ALL">Mọi Lô</option>
+          </select>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <label style="margin:0;font-size:14px;">
             <input type="checkbox" id="chkOnlyRemaining" checked onchange="renderPhanCayList()" style="width:20px;height:20px;vertical-align:middle;margin:0 6px 0 0;" />
-            Chỉ hiện phần CÒN CHƯA XONG
+            Chỉ hiện phần chưa xong (<span id="remCountBadge">0</span>)
           </label>
-          <button type="button" class="btn-sm" style="background:#e2e8f0;" onclick="selectAllVisible()">Chọn tất cả</button>
+          <button type="button" class="btn-sm" style="background:#dcfce7;color:#166534;" onclick="selectAllVisibleFull()">✅ Chọn hết trang</button>
         </div>
-        <div id="pcList"></div>
-        <div class="summary-bar">
-          <span id="kcCountLbl">Đã chọn: 0 phần</span>
-          <span id="kcTotalLbl">Tổng: 0.00</span>
-        </div>
-        <input id="kcNote" type="text" placeholder="Ghi chú (không bắt buộc)..." />
-        <button class="btn btn-primary" id="btnSubmitKC" onclick="submitKC()">✅ GỬI BÁO CÁO KHOÁN CHIỀU</button>
       </div>
+
+      <!-- DANH SÁCH PHẦN CÂY CHẠM 1 CHẠM -->
+      <div id="pcList"></div>
     </section>
 
-    <!-- TAB 2: LÔ / NẤM HỒNG / XẢ KMC -->
+    <!-- TAB 2: KIỂM KÊ / NẤM HỒNG / XẢ KMC (NÚT TO TRỰC QUAN) -->
     <section id="tabLo" class="hidden">
       <div class="card">
-        <label>1. Loại công tác</label>
-        <select id="loWork" onchange="onLoWorkChange()">
-          <option value="Kiểm kê">Kiểm kê vườn cây (theo Lô - ha)</option>
-          <option value="Điều tra nấm hồng">Điều tra nấm hồng (theo Lô - ha + cây bệnh)</option>
-          <option value="Phun trị nấm hồng">Phun trị nấm hồng (theo Lô - số cây)</option>
-          <option value="Xả cây KMC">Xả cây KMC (theo Phần cây - số cây)</option>
-        </select>
+        <div class="sec-label">1. Chọn loại công tác</div>
+        <div class="work-grid-2" id="loWorkGrid">
+          <button type="button" class="w-btn active" data-w="Kiểm kê" onclick="pickLoWork(this)"><span class="wic">📋</span>Kiểm kê (Lô)</button>
+          <button type="button" class="w-btn" data-w="Điều tra nấm hồng" onclick="pickLoWork(this)"><span class="wic">🍄</span>ĐT Nấm hồng</button>
+          <button type="button" class="w-btn" data-w="Phun trị nấm hồng" onclick="pickLoWork(this)"><span class="wic">💉</span>Phun Nấm hồng</button>
+          <button type="button" class="w-btn" data-w="Xả cây KMC" onclick="pickLoWork(this)"><span class="wic">🪓</span>Xả cây KMC</button>
+        </div>
+
+        <div id="boxCategory" class="hidden">
+          <div class="sec-label" id="lblCategory">Đợt / Phân loại</div>
+          <div class="pill-row" id="loCatPills"></div>
+        </div>
+
         <label id="lblTarget">2. Chọn Lô</label>
         <select id="loTarget" onchange="onTargetPicked()"></select>
-        <div id="boxCategory" class="hidden">
-          <label id="lblCategory">Đợt / Phân loại</label>
-          <select id="loCategory"></select>
+
+        <div id="loQuickBar" style="display:flex;gap:8px;margin-bottom:10px;">
+          <button type="button" class="btn-sm" style="background:#166534;color:#fff;flex:1;" onclick="setLoQuick(1)">✅ Làm hết (<span id="loFullSpan">0</span>)</button>
+          <button type="button" class="btn-sm" style="background:#d97706;color:#fff;flex:1;" onclick="setLoQuick(0.5)">½ Làm nửa (<span id="loHalfSpan">0</span>)</button>
         </div>
-        <label id="lblQty">3. Khối lượng thực hiện</label>
-        <input id="loQty" type="number" step="0.01" inputmode="decimal" placeholder="Nhập số..." />
+
+        <label id="lblQty">3. Số lượng hôm nay</label>
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
+          <button type="button" class="step-btn" onclick="stepLoQty(-0.5)">−</button>
+          <input id="loQty" type="number" step="0.01" inputmode="decimal" placeholder="0" class="qty-inp" oninput="updateLoRemHint()" />
+          <button type="button" class="step-btn" onclick="stepLoQty(0.5)">+</button>
+        </div>
+        <div id="loRemHint" style="font-size:13px;font-weight:700;margin-bottom:10px;"></div>
+
         <div id="boxSubQty" class="hidden">
           <label>Số cây bệnh phát hiện (cây)</label>
-          <input id="loSubQty" type="number" inputmode="numeric" placeholder="0" />
+          <input id="loSubQty" type="number" inputmode="numeric" placeholder="0 nếu không có cây bệnh" />
         </div>
-        <input id="loNote" type="text" placeholder="Ghi chú (không bắt buộc)..." />
+
+        <input id="loNote" type="text" placeholder="Ghi chú thêm (không bắt buộc)..." />
         <button class="btn btn-primary" id="btnSubmitLo" onclick="submitLo()">✅ LƯU BÁO CÁO</button>
       </div>
     </section>
 
-    <!-- TAB 3: BIẾN ĐỘNG CN -->
+    <!-- TAB 3: BIẾN ĐỘNG CÔNG NHÂN -->
     <section id="tabCN" class="hidden">
       <div class="card">
         <h3 style="margin-top:0;">👷 Đổi công nhân / Báo phần trống</h3>
-        <div class="pill-group">
-          <div class="pill active" id="modeByWorker" onclick="setBDMode('worker')">Chuyển hết các phần của 1 CN</div>
+        <div class="pill-row">
+          <div class="pill active" id="modeByWorker" onclick="setBDMode('worker')">Chuyển hết phần của 1 CN</div>
           <div class="pill" id="modeBySection" onclick="setBDMode('section')">Đổi từng Phần cây</div>
         </div>
         <div id="bdWorkerBox">
@@ -303,7 +311,6 @@
         <input id="bdNote" type="text" placeholder="Lý do / Ghi chú..." />
         <button class="btn btn-warn" id="btnSubmitBD" onclick="submitBD()">🔄 CẬP NHẬT BIẾN ĐỘNG</button>
       </div>
-
       <div class="card">
         <h3 style="margin-top:0;">➕ Thêm nhanh Công nhân mới</h3>
         <label>Số CCCD (12 số)</label>
@@ -332,12 +339,12 @@
           <span id="stKH" class="badge badge-wait">KH chiều: Chưa</span>
           <span id="stKQ" class="badge badge-wait">KQ chiều: Chưa</span>
         </div>
-        <h4 style="margin:8px 0;">Tổng hợp nhanh hôm nay:</h4>
+        <h4 style="margin:8px 0;">Tổng hợp hôm nay:</h4>
         <div id="todaySummaryBox"></div>
         <button class="btn btn-outline" style="margin-top:8px;" onclick="copyZaloReport()">📋 SAO CHÉP BÁO CÁO GỬI ZALO</button>
       </div>
       <div class="card">
-        <h3 style="margin-top:0;">✏️ Chi tiết đã nhập (Bấm SỬA nếu sai)</h3>
+        <h3 style="margin-top:0;">✏️ Chi tiết đã nhập (Bấm SỬA nếu nhập nhầm)</h3>
         <div id="todayEntriesList"></div>
       </div>
       <div class="card">
@@ -347,24 +354,14 @@
     </section>
   </div>
 
-  <!-- MÀN HÌNH HỘI THOẠI GIỌNG NÓI THẬT (TOÀN MÀN HÌNH) -->
-  <div id="voiceOverlay" class="voice-overlay hidden">
-    <div class="voice-header">
-      <div>
-        <b style="font-size:17px;">🎙️ Hội thoại Báo cáo</b>
-        <div id="voiceSubHdr" style="font-size:12px;color:#94a3b8;">Tự động hỏi & nghe rảnh tay</div>
-      </div>
-      <button class="btn-sm" style="background:#334155;color:#fff;" onclick="stopConversation()">✕ Kết thúc</button>
+  <!-- THANH GỬI NỔI NGAY DƯỚI NGÓN CÁI (CHỈ HIỆN KHI ĐANG CHỌN PHẦN CÂY Ở TAB 1) -->
+  <div id="floatingBar" class="floating-submit hidden">
+    <button class="clr-btn" onclick="clearAllSelection()">Bỏ chọn</button>
+    <div class="info">
+      <b id="flCount">0 phần</b>
+      <small id="flTotal">Tổng: 0.00 ha</small>
     </div>
-
-    <div id="chatLog" class="chat-log"></div>
-    <div id="voiceChips" class="voice-chips"></div>
-
-    <div class="voice-dock">
-      <button id="orbBtn" class="orb-btn" onclick="manualToggleListen()">🎙️</button>
-      <div id="orbStatus" style="font-size:15px;font-weight:700;color:#e2e8f0;">Đang chuẩn bị...</div>
-      <div id="interimText" style="font-size:14px;color:#a78bfa;min-height:20px;text-align:center;"></div>
-    </div>
+    <button class="go-btn" id="btnFloatSend" onclick="submitKC()">✅ GỬI NGAY</button>
   </div>
 
   <!-- MODAL SỬA -->
@@ -394,6 +391,7 @@
     </div>
   </div>
 
+  <!-- THANH MENU DƯỚI CÙNG -->
   <nav id="bottomNav" class="nav hidden">
     <button id="navKC" class="active" onclick="switchTab('tabKC', this)"><span class="ic">🌿</span>Khoán chiều</button>
     <button id="navLo" onclick="switchTab('tabLo', this)"><span class="ic">🌳</span>Lô / KMC</button>
@@ -404,24 +402,35 @@
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbzZ4qO77IWszBDjtYY53btUIdVerOY3l5ZRl7otmJSZ2sij5QUiPOmArpl40yZiPFTYIA/exec';
 
+    const WORK_ICONS = {
+      'Phát cỏ': '🌿', 'Xịt thuốc': '💧', 'Phát PCCC': '🔥',
+      'Xả cạo': '🔪', 'Gia cố': '🛠️', 'Trang bị': '🎒'
+    };
+
     let CONFIG = null, SESSION = null, WORKSPACE = null;
-    let CURRENT_KHUNG = 'KQ chiều', SELECTED_MAP = {}, BD_MODE = 'worker';
+    let CURRENT_TAB = 'tabKC';
+    let CURRENT_KHUNG = 'KQ chiều';
+    let CURRENT_KC_WORK = 'Phát cỏ';
+    let CURRENT_PHIEN = 'ALL';
+    let CURRENT_LO_WORK = 'Kiểm kê';
+    let CURRENT_LO_CAT = 'Lần 2';
+    let SELECTED_MAP = {}; // { maPhan: { qty, mode: 'full'|'half'|'quarter'|'custom' } }
+    let BD_MODE = 'worker';
 
     async function apiGet(params) {
-      const qs = new URLSearchParams(params).toString();
-      const res = await fetch(API_URL + '?' + qs);
+      const res = await fetch(API_URL + '?' + new URLSearchParams(params).toString(), { redirect: 'follow' });
       return await res.json();
     }
     async function apiPost(action, payload) {
       const res = await fetch(API_URL, {
-        method: 'POST',
+        method: 'POST', redirect: 'follow',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ action, payload })
       });
       return await res.json();
     }
 
-    function toast(msg, ms = 3200) {
+    function toast(msg, ms = 3000) {
       const el = document.getElementById('toast');
       el.textContent = msg; el.style.display = 'block';
       clearTimeout(window._t);
@@ -431,8 +440,7 @@
     function stripVN(str) {
       return String(str || '').toLowerCase()
         .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-        .replace(/đ/g, 'd').replace(/[^a-z0-9\s\-\.,]/g, ' ')
-        .replace(/\s+/g, ' ').trim();
+        .replace(/đ/g, 'd').replace(/\s+/g, ' ').trim();
     }
 
     window.onload = async function() {
@@ -441,9 +449,15 @@
         document.getElementById('hdrTitle').textContent = '🌿 ' + CONFIG.company;
         document.getElementById('loginTeam').innerHTML = CONFIG.teams
           .map(t => `<option value="${t.id}">${t.name} — ${t.leader}</option>`).join('');
+
         const kcWorks = CONFIG.works.filter(w => w.group === 'Khoán chiều');
-        document.getElementById('kcWork').innerHTML = kcWorks
-          .map(w => `<option value="${w.name}" data-unit="${w.unit}">${w.name} (${w.unit})</option>`).join('');
+        if (kcWorks.length) CURRENT_KC_WORK = kcWorks[0].name;
+        document.getElementById('kcWorkGrid').innerHTML = kcWorks.map(w => `
+          <button type="button" class="w-btn ${w.name===CURRENT_KC_WORK?'active':''}" onclick="pickKCWork('${w.name}', this)">
+            <span class="wic">${WORK_ICONS[w.name] || '📌'}</span>
+            <span>${w.name}</span>
+          </button>`).join('');
+
         document.getElementById('edWork').innerHTML = CONFIG.works
           .map(w => `<option value="${w.name}">${w.name}</option>`).join('');
 
@@ -474,6 +488,7 @@
       document.getElementById('viewApp').classList.add('hidden');
       document.getElementById('bottomNav').classList.add('hidden');
       document.getElementById('btnLogout').classList.add('hidden');
+      document.getElementById('floatingBar').classList.add('hidden');
       document.getElementById('viewLogin').classList.remove('hidden');
       document.getElementById('hdrSub').textContent = 'Đăng nhập để báo cáo';
     }
@@ -488,12 +503,18 @@
     }
 
     async function loadWorkspace(openReportAfter = false) {
-      toast('Đang đồng bộ số liệu tổ...', 1600);
+      toast('Đang đồng bộ số liệu...', 1400);
       WORKSPACE = await apiGet({ action: 'getTeamWorkspace', teamId: SESSION.teamId });
       CURRENT_KHUNG = WORKSPACE.defaultKhung;
       document.querySelectorAll('#khungPills .pill').forEach(p => p.classList.toggle('active', p.dataset.v === CURRENT_KHUNG));
       SELECTED_MAP = {};
-      renderPhanCayList(); onLoWorkChange(); renderBienDongDropdowns(); renderReportTab();
+
+      // Nạp bộ lọc Lô ở Tab 1
+      const uniqLos = [...new Set(WORKSPACE.phanCays.map(p => p.lo).filter(Boolean))].sort((a,b) => a.localeCompare(b, undefined, { numeric: true }));
+      document.getElementById('kcLoFilter').innerHTML = '<option value="ALL">Mọi Lô</option>' +
+        uniqLos.map(l => `<option value="${l}">Lô ${l}</option>`).join('');
+
+      renderPhanCayList(); renderLoTab(); renderBienDongDropdowns(); renderReportTab();
       if (openReportAfter) switchTab('tabReport', document.getElementById('navReport'));
     }
 
@@ -503,152 +524,279 @@
       el.classList.add('active');
     }
 
+    function pickKCWork(name, btn) {
+      CURRENT_KC_WORK = name;
+      SELECTED_MAP = {};
+      document.querySelectorAll('#kcWorkGrid .w-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPhanCayList();
+    }
+
+    function pickPhien(el) {
+      CURRENT_PHIEN = el.dataset.p;
+      document.querySelectorAll('#phienPills .pill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      renderPhanCayList();
+    }
+
     function switchTab(id, btn) {
+      CURRENT_TAB = id;
       ['tabKC','tabLo','tabCN','tabReport'].forEach(t => document.getElementById(t).classList.toggle('hidden', t !== id));
       document.querySelectorAll('#bottomNav button').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
+      updateFloatingBar();
       window.scrollTo(0, 0);
     }
 
-    // --- TAB 1: KHOÁN CHIỀU (HỖ TRỢ LÀM HẾT / LÀM 1 PHẦN) ---
-    function renderPhanCayList() {
-      if (!WORKSPACE) return;
-      const workName = document.getElementById('kcWork').value;
-      const unit = document.querySelector('#kcWork option:checked')?.dataset.unit || 'ha';
+    // --- TAB 1: KHOÁN CHIỀU (CHẠM 1 CHẠM HẾT / 1/2 / 1/4 / SỐ KHÁC) ---
+    function getKCUnit() {
+      return CONFIG?.works?.find(w => w.name === CURRENT_KC_WORK)?.unit || 'ha';
+    }
+
+    function getFilteredPhanCays() {
+      if (!WORKSPACE) return [];
+      const unit = getKCUnit();
       const q = stripVN(document.getElementById('kcSearch').value);
+      const loF = document.getElementById('kcLoFilter').value;
       const onlyRem = document.getElementById('chkOnlyRemaining').checked;
 
-      const list = WORKSPACE.phanCays.filter(p => {
-        const rem = p.conLai[workName] !== undefined ? Number(p.conLai[workName]) : (unit === 'ha' ? p.dienTich : p.heSoPhan);
+      return WORKSPACE.phanCays.filter(p => {
+        const rem = p.conLai[CURRENT_KC_WORK] !== undefined ? Number(p.conLai[CURRENT_KC_WORK]) : (unit === 'ha' ? p.dienTich : p.heSoPhan);
         if (onlyRem && rem <= 0.001) return false;
+        if (CURRENT_PHIEN !== 'ALL' && String(p.phien).toUpperCase() !== CURRENT_PHIEN) return false;
+        if (loF !== 'ALL' && String(p.lo) !== loF) return false;
         if (q && !stripVN(`${p.maPhan} ${p.tenCN} lo ${p.lo} phien ${p.phien}`).includes(q)) return false;
         return true;
       });
-      const box = document.getElementById('pcList');
-      if (!list.length) {
-        box.innerHTML = '<div style="text-align:center;padding:20px;color:#166534;font-weight:700;">🎉 Không còn phần cây tồn đọng cho việc này!</div>';
-        updateKCSummary(); return;
-      }
-      box.innerHTML = list.map(p => {
-        const fullTarget = unit === 'ha' ? p.dienTich : p.heSoPhan;
-        const defaultQty = p.conLai[workName] !== undefined ? Number(p.conLai[workName]) : fullTarget;
-        const isPartialPrev = defaultQty < fullTarget - 0.005 && defaultQty > 0.001;
-        const isChecked = SELECTED_MAP[p.maPhan] !== undefined;
-        const val = isChecked ? Number(SELECTED_MAP[p.maPhan]) : defaultQty;
-        const afterRem = Math.max(0, Number((defaultQty - val).toFixed(2)));
-        const halfQty = Number((defaultQty / 2).toFixed(2));
-        const badge = p.trangThai === 'Phần trống' ? '<span class="badge badge-empty">Trống</span>' : (p.trangThai === 'Cạo choàng' ? '<span class="badge badge-wait">Choàng</span>' : '');
-        const pBadge = isPartialPrev ? `<span class="badge badge-wait">Làm dở • còn ${defaultQty.toFixed(2)}/${fullTarget}</span>` : '';
-        return `
-          <div class="pc-item ${isChecked ? 'checked' : ''}" id="row_${p.maPhan}" onclick="togglePC('${p.maPhan}', ${defaultQty})">
-            <div style="display:flex;align-items:center;gap:12px;">
-              <input type="checkbox" ${isChecked ? 'checked' : ''} style="width:26px;height:26px;margin:0;accent-color:var(--primary);" />
-              <div style="flex:1;">
-                <div style="font-weight:700;">${p.maPhan} — ${p.tenCN} ${badge}</div>
-                <div style="font-size:13px;color:var(--muted);">Lô ${p.lo} • Phiên ${p.phien} • Còn: <b>${defaultQty.toFixed(2)} ${unit}</b> ${pBadge}</div>
-              </div>
-              <div style="font-weight:800;color:${isChecked ? 'var(--primary)' : 'var(--muted)'};">${val.toFixed(2)} ${unit}</div>
-            </div>
-            ${isChecked ? `
-            <div onclick="event.stopPropagation()" style="margin-top:10px;padding-top:10px;border-top:1px dashed #86efac;">
-              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-                <button type="button" class="btn-sm" style="background:#166534;color:#fff;" onclick="setPCQuick('${p.maPhan}', ${defaultQty})">Hết (${defaultQty.toFixed(2)})</button>
-                <button type="button" class="btn-sm" style="background:#d97706;color:#fff;" onclick="setPCQuick('${p.maPhan}', ${halfQty})">1/2 (${halfQty})</button>
-                <div style="display:flex;align-items:center;gap:4px;margin-left:auto;">
-                  <span style="font-size:13px;font-weight:700;">Số làm:</span>
-                  <input class="pc-qty" type="number" step="0.01" min="0" max="${defaultQty}" value="${val}" onchange="changePCQty('${p.maPhan}', this.value, ${defaultQty})" />
-                </div>
-              </div>
-              <div style="margin-top:6px;font-size:13px;font-weight:700;color:${afterRem<=0.001?'#166534':'#b45309'};">
-                ${afterRem<=0.001 ? '✅ Hoàn thành 100%' : `⏳ Làm 1 phần — còn lại cho hôm sau: ${afterRem.toFixed(2)} ${unit}`}
-              </div>
-            </div>` : ''}
-          </div>`;
-      }).join('');
-      updateKCSummary();
     }
 
-    function togglePC(ma, def) { if (SELECTED_MAP[ma] !== undefined) delete SELECTED_MAP[ma]; else SELECTED_MAP[ma] = Number(def)||0; renderPhanCayList(); }
-    function setPCQuick(ma, v) { SELECTED_MAP[ma] = Number(v)||0; renderPhanCayList(); }
-    function changePCQty(ma, v, maxR) { let n = Number(v)||0; if (maxR && n > maxR+0.001) { toast(`Tối đa còn lại là ${maxR}!`); n = maxR; } SELECTED_MAP[ma] = n; renderPhanCayList(); }
-    function selectAllVisible() {
-      const w = document.getElementById('kcWork').value;
-      const unit = document.querySelector('#kcWork option:checked')?.dataset.unit || 'ha';
-      document.querySelectorAll('#pcList .pc-item').forEach(r => {
-        const ma = r.id.replace('row_','');
-        const p = WORKSPACE.phanCays.find(x=>x.maPhan===ma);
-        if (p) SELECTED_MAP[ma] = p.conLai[w]!==undefined ? Number(p.conLai[w]) : (unit==='ha'?p.dienTich:p.heSoPhan);
+    function renderPhanCayList() {
+      if (!WORKSPACE) return;
+      const unit = getKCUnit();
+      const list = getFilteredPhanCays();
+      document.getElementById('remCountBadge').textContent = list.length;
+
+      const box = document.getElementById('pcList');
+      if (!list.length) {
+        box.innerHTML = '<div class="card" style="text-align:center;color:#166534;font-weight:800;padding:24px;">🎉 Không còn phần cây nào tồn đọng theo bộ lọc này!</div>';
+        updateFloatingBar(); return;
+      }
+
+      box.innerHTML = list.map(p => {
+        const fullTarget = unit === 'ha' ? p.dienTich : p.heSoPhan;
+        const rem = p.conLai[CURRENT_KC_WORK] !== undefined ? Number(p.conLai[CURRENT_KC_WORK]) : fullTarget;
+        const half = Number((rem / 2).toFixed(2));
+        const quarter = Number((rem / 4).toFixed(2));
+        const sel = SELECTED_MAP[p.maPhan];
+        const isPartialPrev = rem < fullTarget - 0.005 && rem > 0.001;
+        const afterRem = sel ? Math.max(0, Number((rem - sel.qty).toFixed(2))) : rem;
+
+        const stBadge = p.trangThai === 'Phần trống' ? '<span class="badge badge-empty">Trống</span>'
+          : (p.trangThai === 'Cạo choàng' ? '<span class="badge badge-wait">Choàng</span>' : '');
+        const prevBadge = isPartialPrev ? `<span class="badge badge-wait">Làm dở • còn ${rem.toFixed(2)}/${fullTarget}</span>` : '';
+
+        return `
+        <div class="pc-card ${sel ? 'selected' : ''}">
+          <div class="pc-head">
+            <div>
+              <div class="pc-name">${p.tenCN} ${stBadge}</div>
+              <div class="pc-meta"><b>${p.maPhan}</b> • Lô ${p.lo} • Phiên ${p.phien} • Còn: <b>${rem.toFixed(2)} ${unit}</b> ${prevBadge}</div>
+            </div>
+            ${sel ? `<button type="button" class="btn-sm" style="background:#e2e8f0;color:#0f172a;padding:6px 9px;" onclick="unselectPC('${p.maPhan}')">✕</button>` : ''}
+          </div>
+
+          <div class="q-btns">
+            <button type="button" class="q-btn ${sel?.mode==='full'?'on-full':''}" onclick="pickPCMode('${p.maPhan}', 'full', ${rem})">✅ Hết<br>(${rem.toFixed(2)})</button>
+            <button type="button" class="q-btn ${sel?.mode==='half'?'on-part':''}" onclick="pickPCMode('${p.maPhan}', 'half', ${half})">½ Nửa<br>(${half})</button>
+            <button type="button" class="q-btn ${sel?.mode==='quarter'?'on-part':''}" onclick="pickPCMode('${p.maPhan}', 'quarter', ${quarter})">¼<br>(${quarter})</button>
+            <button type="button" class="q-btn ${sel?.mode==='custom'?'on-custom':''}" onclick="pickPCMode('${p.maPhan}', 'custom', ${sel?sel.qty:half})">✏️ Số<br>khác</button>
+          </div>
+
+          ${sel?.mode === 'custom' ? `
+          <div class="custom-qty-box">
+            <button type="button" class="step-btn" onclick="stepPCQty('${p.maPhan}', -0.1, ${rem})">−</button>
+            <input class="qty-inp" type="number" step="0.01" min="0" max="${rem}" value="${sel.qty}"
+              onchange="setCustomPCQty('${p.maPhan}', this.value, ${rem})" />
+            <button type="button" class="step-btn" onclick="stepPCQty('${p.maPhan}', 0.1, ${rem})">+</button>
+          </div>` : ''}
+
+          ${sel ? `
+          <div class="rem-line" style="color:${afterRem<=0.001?'#166534':'#b45309'};">
+            <span>Hôm nay làm: <b>${Number(sel.qty).toFixed(2)} ${unit}</b></span>
+            <span>${afterRem<=0.001 ? '✅ Xong 100%' : `⏳ Còn hôm sau: ${afterRem.toFixed(2)} ${unit}`}</span>
+          </div>` : ''}
+        </div>`;
+      }).join('');
+      updateFloatingBar();
+    }
+
+    function pickPCMode(ma, mode, qty) {
+      const cur = SELECTED_MAP[ma];
+      // Bấm lại đúng nút đang chọn -> bỏ chọn (trừ nút Số khác)
+      if (cur && cur.mode === mode && mode !== 'custom') {
+        delete SELECTED_MAP[ma];
+      } else {
+        SELECTED_MAP[ma] = { qty: Number(qty) || 0, mode };
+      }
+      renderPhanCayList();
+    }
+    function unselectPC(ma) { delete SELECTED_MAP[ma]; renderPhanCayList(); }
+    function stepPCQty(ma, delta, maxR) {
+      if (!SELECTED_MAP[ma]) return;
+      let next = Number((Number(SELECTED_MAP[ma].qty) + delta).toFixed(2));
+      if (next < 0) next = 0;
+      if (next > maxR) next = maxR;
+      SELECTED_MAP[ma].qty = next;
+      renderPhanCayList();
+    }
+    function setCustomPCQty(ma, val, maxR) {
+      let n = Number(val) || 0;
+      if (n > maxR + 0.001) { toast(`Tối đa còn lại là ${maxR}!`); n = maxR; }
+      if (n < 0) n = 0;
+      SELECTED_MAP[ma] = { qty: n, mode: 'custom' };
+      renderPhanCayList();
+    }
+    function selectAllVisibleFull() {
+      const unit = getKCUnit();
+      const list = getFilteredPhanCays();
+      list.forEach(p => {
+        const rem = p.conLai[CURRENT_KC_WORK] !== undefined ? Number(p.conLai[CURRENT_KC_WORK]) : (unit === 'ha' ? p.dienTich : p.heSoPhan);
+        SELECTED_MAP[p.maPhan] = { qty: rem, mode: 'full' };
       });
       renderPhanCayList();
     }
-    function updateKCSummary() {
-      const ks = Object.keys(SELECTED_MAP);
-      const tot = ks.reduce((s,k)=>s+(Number(SELECTED_MAP[k])||0),0);
-      const unit = document.querySelector('#kcWork option:checked')?.dataset.unit || 'ha';
-      document.getElementById('kcCountLbl').textContent = `Đã chọn: ${ks.length} phần`;
-      document.getElementById('kcTotalLbl').textContent = `Tổng: ${tot.toFixed(2)} ${unit}`;
+    function clearAllSelection() { SELECTED_MAP = {}; renderPhanCayList(); }
+
+    function updateFloatingBar() {
+      const bar = document.getElementById('floatingBar');
+      const keys = Object.keys(SELECTED_MAP);
+      if (CURRENT_TAB !== 'tabKC' || keys.length === 0) {
+        bar.classList.add('hidden'); return;
+      }
+      const tot = keys.reduce((s, k) => s + (Number(SELECTED_MAP[k].qty) || 0), 0);
+      document.getElementById('flCount').textContent = `${CURRENT_KC_WORK}: ${keys.length} phần`;
+      document.getElementById('flTotal').textContent = `Tổng gửi: ${tot.toFixed(2)} ${getKCUnit()} (${CURRENT_KHUNG})`;
+      bar.classList.remove('hidden');
     }
+
     async function submitKC() {
-      const items = Object.keys(SELECTED_MAP).map(k=>({ maPhan:k, qty:SELECTED_MAP[k] }));
-      if (!items.length) return toast('Chưa chọn phần cây nào!');
-      const btn = document.getElementById('btnSubmitKC');
+      const items = Object.keys(SELECTED_MAP).map(k => ({ maPhan: k, qty: SELECTED_MAP[k].qty })).filter(x => x.qty > 0);
+      if (!items.length) return toast('Chưa chọn phần cây nào có số lượng > 0!');
+      const btn = document.getElementById('btnFloatSend');
       btn.disabled = true; btn.textContent = 'Đang gửi...';
       const res = await apiPost('submitKhoanChieuBatch', {
         teamId: SESSION.teamId, leader: SESSION.leader, khung: CURRENT_KHUNG,
-        workName: document.getElementById('kcWork').value, items, note: document.getElementById('kcNote').value.trim()
+        workName: CURRENT_KC_WORK, items, note: ''
       });
-      btn.disabled = false; btn.textContent = '✅ GỬI BÁO CÁO KHOÁN CHIỀU';
+      btn.disabled = false; btn.textContent = '✅ GỬI NGAY';
       toast(res.message, 3500);
-      if (res.ok) { document.getElementById('kcNote').value = ''; loadWorkspace(true); }
+      if (res.ok) loadWorkspace(true);
     }
 
-    // --- TAB 2, 3, 4 ---
-    function onLoWorkChange() {
+    // --- TAB 2: LÔ / NẤM HỒNG / XẢ KMC ---
+    function pickLoWork(btn) {
+      CURRENT_LO_WORK = btn.dataset.w;
+      document.querySelectorAll('#loWorkGrid .w-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderLoTab();
+    }
+
+    function renderLoTab() {
       if (!WORKSPACE) return;
-      const w = document.getElementById('loWork').value;
+      const w = CURRENT_LO_WORK;
       const sel = document.getElementById('loTarget');
       const boxCat = document.getElementById('boxCategory');
-      const selCat = document.getElementById('loCategory');
+      const catPills = document.getElementById('loCatPills');
       const boxSub = document.getElementById('boxSubQty');
+      const qBar = document.getElementById('loQuickBar');
+
       if (w === 'Xả cây KMC') {
         document.getElementById('lblTarget').textContent = '2. Chọn Phần cây';
-        sel.innerHTML = WORKSPACE.phanCays.map(p=>`<option value="${p.maPhan}">${p.maPhan} — ${p.tenCN} (Lô ${p.lo})</option>`).join('');
+        sel.innerHTML = WORKSPACE.phanCays.map(p => `<option value="${p.maPhan}" data-max="0">${p.maPhan} — ${p.tenCN} (Lô ${p.lo})</option>`).join('');
         boxCat.classList.remove('hidden');
-        selCat.innerHTML = ['Lần 1','Lần 2','Lần 3','Cho mủ','Cây chờ'].map(v=>`<option value="${v}">${v}</option>`).join('');
-        boxSub.classList.add('hidden'); document.getElementById('lblQty').textContent = '3. Số cây xả (cây)';
+        document.getElementById('lblCategory').textContent = 'Phân loại Xả KMC';
+        const cats = ['Lần 1','Lần 2','Lần 3','Cho mủ','Cây chờ'];
+        if (!cats.includes(CURRENT_LO_CAT)) CURRENT_LO_CAT = 'Lần 1';
+        catPills.innerHTML = cats.map(c => `<div class="pill ${c===CURRENT_LO_CAT?'active':''}" onclick="pickLoCat('${c}',this)">${c}</div>`).join('');
+        boxSub.classList.add('hidden'); qBar.classList.add('hidden');
+        document.getElementById('lblQty').textContent = '3. Số cây xả (cây)';
       } else {
         document.getElementById('lblTarget').textContent = '2. Chọn Lô';
-        sel.innerHTML = WORKSPACE.los.map(l=>`<option value="${l.maLo}" data-dt="${l.dienTich}" data-kk="${l.conLaiKK}">Lô ${l.maLo} (${l.loaiVuon} • ${l.dienTich} ha)</option>`).join('');
-        if (w.includes('nấm hồng')) { boxCat.classList.remove('hidden'); selCat.innerHTML = '<option value="Lần 2">Lần 2</option><option value="Lần 1">Lần 1</option>'; }
-        else boxCat.classList.add('hidden');
+        sel.innerHTML = WORKSPACE.los.map(l => {
+          const mx = w === 'Kiểm kê' ? l.conLaiKK : (w === 'Điều tra nấm hồng' ? l.dienTich : 0);
+          return `<option value="${l.maLo}" data-max="${mx}">Lô ${l.maLo} (${l.loaiVuon} • ${l.dienTich} ha${w==='Kiểm kê'?' • còn '+l.conLaiKK+'ha':''})</option>`;
+        }).join('');
+        if (w.includes('nấm hồng')) {
+          boxCat.classList.remove('hidden');
+          document.getElementById('lblCategory').textContent = 'Đợt nấm hồng';
+          const cats = ['Lần 2','Lần 1'];
+          if (!cats.includes(CURRENT_LO_CAT)) CURRENT_LO_CAT = 'Lần 2';
+          catPills.innerHTML = cats.map(c => `<div class="pill ${c===CURRENT_LO_CAT?'active':''}" onclick="pickLoCat('${c}',this)">${c}</div>`).join('');
+        } else boxCat.classList.add('hidden');
         boxSub.classList.toggle('hidden', w !== 'Điều tra nấm hồng');
-        document.getElementById('lblQty').textContent = w === 'Phun trị nấm hồng' ? '3. Số cây đã phun (cây)' : '3. Diện tích thực hiện (ha)';
+        qBar.classList.toggle('hidden', w === 'Phun trị nấm hồng');
+        document.getElementById('lblQty').textContent = w === 'Phun trị nấm hồng' ? '3. Số cây đã phun trị (cây)' : '3. Diện tích hôm nay (ha)';
       }
       onTargetPicked();
     }
-    function onTargetPicked() {
-      const w = document.getElementById('loWork').value;
-      const opt = document.querySelector('#loTarget option:checked');
-      if (!opt) return;
-      if (w === 'Kiểm kê') document.getElementById('loQty').value = opt.dataset.kk || opt.dataset.dt || '';
-      else if (w === 'Điều tra nấm hồng') document.getElementById('loQty').value = opt.dataset.dt || '';
-      else document.getElementById('loQty').value = '';
+
+    function pickLoCat(c, el) {
+      CURRENT_LO_CAT = c;
+      document.querySelectorAll('#loCatPills .pill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
     }
+
+    function onTargetPicked() {
+      const opt = document.querySelector('#loTarget option:checked');
+      const mx = Number(opt?.dataset.max || 0);
+      document.getElementById('loFullSpan').textContent = mx.toFixed(2);
+      document.getElementById('loHalfSpan').textContent = (mx / 2).toFixed(2);
+      document.getElementById('loQty').value = mx > 0 ? mx : '';
+      updateLoRemHint();
+    }
+
+    function setLoQuick(ratio) {
+      const mx = Number(document.querySelector('#loTarget option:checked')?.dataset.max || 0);
+      document.getElementById('loQty').value = Number((mx * ratio).toFixed(2));
+      updateLoRemHint();
+    }
+
+    function stepLoQty(delta) {
+      const inp = document.getElementById('loQty');
+      const step = (CURRENT_LO_WORK === 'Phun trị nấm hồng' || CURRENT_LO_WORK === 'Xả cây KMC') ? (delta > 0 ? 5 : -5) : delta;
+      let v = Number((Number(inp.value || 0) + step).toFixed(2));
+      if (v < 0) v = 0;
+      inp.value = v;
+      updateLoRemHint();
+    }
+
+    function updateLoRemHint() {
+      const hint = document.getElementById('loRemHint');
+      const mx = Number(document.querySelector('#loTarget option:checked')?.dataset.max || 0);
+      const val = Number(document.getElementById('loQty').value || 0);
+      if (mx <= 0) { hint.textContent = ''; return; }
+      const left = Math.max(0, Number((mx - val).toFixed(2)));
+      hint.style.color = left <= 0.001 ? '#166534' : '#b45309';
+      hint.textContent = left <= 0.001 ? '✅ Hoàn thành 100% lô này' : `⏳ Làm một phần — còn lại cho hôm sau: ${left} ha`;
+    }
+
     async function submitLo() {
-      const w = document.getElementById('loWork').value, target = document.getElementById('loTarget').value, qty = document.getElementById('loQty').value;
-      if (!target || qty === '') return toast('Nhập đủ đối tượng và số lượng!');
-      const btn = document.getElementById('btnSubmitLo');
-      btn.disabled = true; btn.textContent = 'Đang lưu...';
+      const target = document.getElementById('loTarget').value, qty = document.getElementById('loQty').value;
+      if (!target || qty === '' || Number(qty) <= 0) return toast('Vui lòng chọn đối tượng và nhập số lượng > 0!');
+      const btn = document.getElementById('btnSubmitLo'); btn.disabled = true; btn.textContent = 'Đang lưu...';
       const res = await apiPost('submitSingleWork', {
-        teamId: SESSION.teamId, leader: SESSION.leader, khung: CURRENT_KHUNG, workName: w, target, qty,
-        subQty: w === 'Điều tra nấm hồng' ? document.getElementById('loSubQty').value : '',
-        category: document.getElementById('boxCategory').classList.contains('hidden') ? '' : document.getElementById('loCategory').value,
+        teamId: SESSION.teamId, leader: SESSION.leader, khung: CURRENT_KHUNG,
+        workName: CURRENT_LO_WORK, target, qty,
+        subQty: CURRENT_LO_WORK === 'Điều tra nấm hồng' ? document.getElementById('loSubQty').value : '',
+        category: document.getElementById('boxCategory').classList.contains('hidden') ? '' : CURRENT_LO_CAT,
         note: document.getElementById('loNote').value.trim()
       });
       btn.disabled = false; btn.textContent = '✅ LƯU BÁO CÁO';
-      toast(res.message); if (res.ok) { document.getElementById('loSubQty').value=''; document.getElementById('loNote').value=''; loadWorkspace(true); }
+      toast(res.message, 3500);
+      if (res.ok) { document.getElementById('loSubQty').value = ''; document.getElementById('loNote').value = ''; loadWorkspace(true); }
     }
 
+    // --- TAB 3: BIẾN ĐỘNG CN ---
     function setBDMode(m) {
       BD_MODE = m;
       document.getElementById('modeByWorker').classList.toggle('active', m==='worker');
@@ -693,6 +841,7 @@
       toast(res.message); if (res.ok) { document.getElementById('newCccd').value=''; document.getElementById('newName').value=''; document.getElementById('newPhone').value=''; loadWorkspace(false); }
     }
 
+    // --- TAB 4: BẢNG BÁO CÁO TỔ + NÚT SỬA / XÓA ---
     function renderReportTab() {
       if (!WORKSPACE) return;
       document.getElementById('statDate').textContent = WORKSPACE.todayStr;
@@ -719,7 +868,7 @@
             <button class="btn-sm btn-del" onclick="confirmDeleteEntry(${idx})">🗑️ Xóa</button>
           </div>
         </div>`;
-      }).join('') : '<div style="color:var(--muted);">Khi bạn gửi báo cáo xong, chi tiết sẽ hiện ngay tại đây kèm nút Sửa / Xóa.</div>';
+      }).join('') : '<div style="color:var(--muted);">Gửi báo cáo xong sẽ hiện ngay tại đây kèm nút Sửa / Xóa.</div>';
 
       const empties = WORKSPACE.phanCays.filter(p=>p.trangThai==='Phần trống'||p.trangThai==='Cạo choàng');
       document.getElementById('stEmpty').textContent = WORKSPACE.phanCays.filter(p=>p.trangThai==='Phần trống').length;
@@ -770,394 +919,6 @@
         lines.push(`• ${s.workName}: ${s.count} mục — ${Number(s.totalQty).toFixed(2)} ${u}${s.totalSub?' ('+s.totalSub+' bệnh)':''}`);
       });
       navigator.clipboard ? navigator.clipboard.writeText(lines.join('\n')).then(()=>toast('✅ Đã sao chép gửi Zalo!')) : prompt('Sao chép:', lines.join('\n'));
-    }
-
-    // =========================================================================
-    // TRỢ LÝ HỘI THOẠI GIỌNG NÓI THẬT (HỎI -> TỰ NGHE -> ĐÁP -> HỎI TIẾP)
-    // =========================================================================
-    let CONV_ACTIVE = false;
-    let CONV_STATE = 'WORK'; // WORK -> TARGET -> PHIEN -> QTY -> CONFIRM -> MORE
-    let CONV_DATA = {};
-    let RECOG = null;
-    let IS_REC = false;
-
-    function addBubble(role, html) {
-      const log = document.getElementById('chatLog');
-      const div = document.createElement('div');
-      div.className = 'bubble ' + role;
-      div.innerHTML = html;
-      log.appendChild(div);
-      log.scrollTop = log.scrollHeight;
-    }
-
-    function setVoiceChips(items) {
-      document.getElementById('voiceChips').innerHTML = items.map(it =>
-        `<button class="vchip" onclick="onUserSpoke('${it.say.replace(/'/g, "\\'")}', true)">${it.label}</button>`
-      ).join('');
-    }
-
-    function setOrb(mode, label) {
-      const btn = document.getElementById('orbBtn');
-      btn.className = 'orb-btn ' + (mode || '');
-      btn.textContent = mode === 'listening' ? '🔴' : (mode === 'speaking' ? '🔊' : '🎙️');
-      document.getElementById('orbStatus').textContent = label;
-    }
-
-    async function startConversation() {
-      if (!WORKSPACE) return toast('Đang tải dữ liệu tổ, chờ 2 giây...');
-      // Xin quyền Micro CHÍNH THỨC từ Chrome/Safari (hiện hộp thoại Cho phép ngay lập tức!)
-      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-        try {
-          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          stream.getTracks().forEach(t => t.stop());
-        } catch (err) {
-          toast('Vui lòng bấm "Cho phép" quyền Micro trên trình duyệt để nói chuyện (nếu đang mở trong Zalo, bấm dấu ... → Mở bằng Chrome/Safari)!', 5500);
-          return;
-        }
-      }
-      CONV_ACTIVE = true;
-      CONV_DATA = { workName: '', targetType: 'Phần cây', items: [], target: '', qty: 0, maxQty: 0, subQty: '', category: '' };
-      document.getElementById('chatLog').innerHTML = '';
-      document.getElementById('interimText').textContent = '';
-      document.getElementById('voiceSubHdr').textContent = `${SESSION.teamName} • Tổ trưởng ${SESSION.leader}`;
-      document.getElementById('voiceOverlay').classList.remove('hidden');
-
-      askStep('WORK', `Chào anh chị ${SESSION.leader}, ${SESSION.teamName}! Hôm nay tổ mình làm công việc gì ạ?`);
-    }
-
-    function stopConversation() {
-      CONV_ACTIVE = false;
-      stopListening();
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      document.getElementById('voiceOverlay').classList.add('hidden');
-    }
-
-    function speakAndListen(text, chips, hintHtml) {
-      if (!CONV_ACTIVE) return;
-      stopListening();
-      addBubble('bot', text);
-      if (hintHtml) addBubble('hint', hintHtml);
-      setVoiceChips(chips || []);
-      setOrb('speaking', '🔊 Trợ lý đang hỏi...');
-
-      const startAfter = () => { if (CONV_ACTIVE) startListening(); };
-      if ('speechSynthesis' in window) {
-        try {
-          window.speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(text);
-          u.lang = 'vi-VN'; u.rate = 1.05;
-          let done = false;
-          const finish = () => { if (!done) { done = true; setTimeout(startAfter, 250); } };
-          u.onend = finish; u.onerror = finish;
-          // Fallback nếu trình duyệt iOS/Android không bắn onend
-          setTimeout(finish, Math.max(2500, text.length * 85));
-          window.speechSynthesis.speak(u);
-          return;
-        } catch (e) {}
-      }
-      setTimeout(startAfter, 300);
-    }
-
-    function startListening() {
-      if (!CONV_ACTIVE) return;
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) {
-        setOrb('', 'Trình duyệt không hỗ trợ nghe — chạm nút gợi ý bên trên');
-        return;
-      }
-      try {
-        RECOG = new SR();
-        RECOG.lang = 'vi-VN';
-        RECOG.interimResults = true;
-        RECOG.maxAlternatives = 3;
-        RECOG.onstart = () => {
-          IS_REC = true;
-          setOrb('listening', '🔴 Đang nghe... Hãy trả lời tự nhiên');
-        };
-        RECOG.onresult = (ev) => {
-          const r = ev.results[ev.results.length - 1];
-          document.getElementById('interimText').textContent = r[0].transcript;
-          if (r.isFinal) {
-            const spoken = r[0].transcript;
-            stopListening();
-            document.getElementById('interimText').textContent = '';
-            onUserSpoke(spoken, false);
-          }
-        };
-        RECOG.onerror = () => {
-          stopListening();
-          if (CONV_ACTIVE) setOrb('', 'Chạm micro 🎙️ để nói lại (hoặc chạm đáp án)');
-        };
-        RECOG.onend = () => {
-          IS_REC = false;
-          if (CONV_ACTIVE && document.getElementById('orbBtn').classList.contains('listening')) {
-            setOrb('', 'Chạm micro 🎙️ để nói tiếp');
-          }
-        };
-        RECOG.start();
-      } catch (e) {
-        setOrb('', 'Chạm micro 🎙️ để bắt đầu nghe');
-      }
-    }
-
-    function stopListening() {
-      IS_REC = false;
-      try { if (RECOG) RECOG.abort(); } catch (e) {}
-    }
-
-    function manualToggleListen() {
-      if (IS_REC) { stopListening(); setOrb('', 'Đã tạm dừng — bấm 🎙️ để nói'); }
-      else { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); startListening(); }
-    }
-
-    function askStep(state, promptText) {
-      CONV_STATE = state;
-      const unit = CONFIG.works.find(w => w.name === CONV_DATA.workName)?.unit || 'ha';
-
-      if (state === 'WORK') {
-        const chips = CONFIG.works.map(w => ({ label: w.name, say: w.name }));
-        speakAndListen(promptText, chips, 'Gợi ý trả lời: "Phát cỏ", "Xịt thuốc", "Phát PCCC", "Xả cạo", "Kiểm kê", "Nấm hồng", "Xả KMC"');
-      }
-      else if (state === 'TARGET') {
-        if (CONV_DATA.targetType === 'Lô') {
-          const chips = WORKSPACE.los.slice(0, 15).map(l => ({ label: 'Lô ' + l.maLo, say: 'Lô ' + l.maLo }));
-          speakAndListen(promptText, chips, 'Gợi ý: Đọc số lô như "Lô 92", "Lô 101"...');
-        } else {
-          const uniq = []; const seen = new Set();
-          WORKSPACE.phanCays.forEach(p => {
-            const rem = p.conLai[CONV_DATA.workName];
-            if (rem !== undefined && rem <= 0.001) return;
-            if (!seen.has(p.tenCN)) { seen.add(p.tenCN); uniq.push(p.tenCN); }
-          });
-          const chips = uniq.slice(0, 14).map(n => ({ label: n, say: n }));
-          speakAndListen(promptText, chips, 'Gợi ý: Đọc tên công nhân (VD: "Cử Seo Chư") hoặc mã phần ("T1-001")');
-        }
-      }
-      else if (state === 'PHIEN') {
-        const chips = [{ label: 'Tất cả ' + CONV_DATA.items.length + ' phần', say: 'Tất cả' }]
-          .concat(CONV_DATA.items.map(it => ({ label: `Phiên ${it.phien} (${it.maPhan} • ${it.maxRem}${unit})`, say: 'Phiên ' + it.phien })));
-        speakAndListen(promptText, chips, 'Gợi ý: Nói "Phiên A", "Phiên B", hoặc "Tất cả"');
-      }
-      else if (state === 'QTY') {
-        const totalMax = CONV_DATA.targetType === 'Lô' ? CONV_DATA.maxQty : CONV_DATA.items.reduce((s, x) => s + x.maxRem, 0);
-        const half = Number((totalMax / 2).toFixed(2));
-        const chips = [
-          { label: `Làm hết (${totalMax.toFixed(2)} ${unit})`, say: 'Làm hết' },
-          { label: `Một nửa (${half} ${unit})`, say: 'Một nửa' }
-        ];
-        speakAndListen(promptText, chips, `Gợi ý: Nói "Làm hết", "Một nửa", hoặc đọc số thực tế (VD: "0 phẩy 8")`);
-      }
-      else if (state === 'CONFIRM') {
-        const chips = [
-          { label: '✅ Đồng ý gửi', say: 'Đồng ý' },
-          { label: '✏️ Sửa số lượng', say: 'Sửa số lượng' },
-          { label: '🔄 Làm lại', say: 'Làm lại' }
-        ];
-        speakAndListen(promptText, chips, 'Nói "Đồng ý" hoặc "Gửi" để lưu vào bảng báo cáo!');
-      }
-      else if (state === 'MORE') {
-        const chips = [
-          { label: '➕ Báo tiếp người khác', say: 'Có' },
-          { label: '📋 Xem bảng báo cáo Tổ', say: 'Không' }
-        ];
-        speakAndListen(promptText, chips, 'Nói "Có" để báo cáo tiếp, hoặc "Không" để xem bảng báo cáo Tổ');
-      }
-    }
-
-    async function onUserSpoke(rawText, fromChip) {
-      if (!CONV_ACTIVE) return;
-      stopListening();
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      addBubble('user', rawText);
-      const t = stripVN(rawText);
-      const unit = CONFIG.works.find(w => w.name === CONV_DATA.workName)?.unit || 'ha';
-
-      if (/huy|ket thuc|thoat|dung lai/.test(t)) {
-        stopConversation(); return;
-      }
-
-      if (CONV_STATE === 'WORK') {
-        const rules = [
-          { re: /phat\s*co|\bco\b/, name: 'Phát cỏ' },
-          { re: /xit|thuoc/, name: 'Xịt thuốc' },
-          { re: /pccc|phong\s*chay|chay/, name: 'Phát PCCC' },
-          { re: /xa\s*cao/, name: 'Xả cạo' },
-          { re: /gia\s*co/, name: 'Gia cố' },
-          { re: /trang\s*bi/, name: 'Trang bị' },
-          { re: /kiem\s*ke/, name: 'Kiểm kê' },
-          { re: /phun.*nam|phun\s*tri/, name: 'Phun trị nấm hồng' },
-          { re: /nam\s*hong|dieu\s*tra/, name: 'Điều tra nấm hồng' },
-          { re: /kmc|xa\s*cay/, name: 'Xả cây KMC' }
-        ];
-        const hit = rules.find(r => r.re.test(t));
-        if (!hit) {
-          askStep('WORK', 'Em chưa nghe rõ công việc. Anh chị nói lại giúp em, ví dụ Phát cỏ hay Xịt thuốc ạ?');
-          return;
-        }
-        CONV_DATA.workName = hit.name;
-        const wObj = CONFIG.works.find(w => w.name === hit.name);
-        CONV_DATA.targetType = wObj ? wObj.targetType : 'Phần cây';
-        askStep('TARGET', CONV_DATA.targetType === 'Lô'
-          ? `Đã chọn ${hit.name}. Mình làm ở Lô số mấy ạ?`
-          : `Đã chọn ${hit.name}. Công nhân nào làm ạ?`);
-      }
-      else if (CONV_STATE === 'TARGET') {
-        if (CONV_DATA.targetType === 'Lô') {
-          const cleanLot = t.replace(/lo|so/g, '').trim();
-          const lot = WORKSPACE.los.find(l => stripVN(l.maLo) === cleanLot || t.includes(stripVN(l.maLo)));
-          if (!lot) {
-            askStep('TARGET', `Em không thấy lô ${rawText} trong ${SESSION.teamName}. Anh chị đọc lại số lô hoặc chạm bên dưới nhé!`);
-            return;
-          }
-          CONV_DATA.target = lot.maLo;
-          const defQ = CONV_DATA.workName === 'Kiểm kê' ? lot.conLaiKK : (CONV_DATA.workName === 'Điều tra nấm hồng' ? lot.dienTich : 0);
-          CONV_DATA.qty = defQ; CONV_DATA.maxQty = defQ;
-          CONV_DATA.category = CONV_DATA.workName.includes('nấm hồng') ? 'Lần 2' : '';
-          askStep('QTY', `Lô ${lot.maLo} còn lại ${defQ} ${unit}. Hôm nay làm hết hay làm bao nhiêu ${unit} ạ?`);
-        } else {
-          // 1. Mã phần
-          const comp = t.replace(/[\s\-]+/g, '');
-          const byMa = WORKSPACE.phanCays.find(p => stripVN(p.maPhan).replace(/-/g, '') === comp);
-          if (byMa) {
-            const rem = byMa.conLai[CONV_DATA.workName];
-            const q = Number(rem !== undefined ? (rem > 0 ? rem : (unit==='ha'?byMa.dienTich:byMa.heSoPhan)) : (unit==='ha'?byMa.dienTich:byMa.heSoPhan));
-            CONV_DATA.items = [{ maPhan:byMa.maPhan, tenCN:byMa.tenCN, lo:byMa.lo, phien:byMa.phien, qty:q, maxRem:q }];
-            askStep('QTY', `Phần ${byMa.maPhan} của ${byMa.tenCN} còn ${q} ${unit}. Hôm nay làm hết hay làm một phần ạ?`);
-            return;
-          }
-          // 2. Tên công nhân
-          const tokens = t.split(' ').filter(w => w.length >= 2);
-          const scores = [], seen = new Set();
-          WORKSPACE.phanCays.forEach(p => {
-            if (seen.has(p.tenCN)) return; seen.add(p.tenCN);
-            const norm = stripVN(p.tenCN);
-            let sc = 0; tokens.forEach(tk => { if (norm.includes(tk)) sc += (tk.length >= 3 ? 2 : 1); });
-            if (sc > 0) scores.push({ name: p.tenCN, sc });
-          });
-          scores.sort((a,b) => b.sc - a.sc);
-          if (!scores.length) {
-            askStep('TARGET', `Em chưa tìm thấy công nhân tên ${rawText}. Anh chị đọc rõ lại tên hoặc chạm danh sách bên dưới nhé!`);
-            return;
-          }
-          if (scores.length > 1 && scores[0].sc === scores[1].sc && !fromChip) {
-            const chips = scores.slice(0, 6).map(s => ({ label: s.name, say: s.name }));
-            speakAndListen(`Có mấy công nhân tên gần giống, anh chị đọc rõ hơn hoặc chạm đúng tên bên dưới ạ!`, chips);
-            return;
-          }
-          const pickedName = scores[0].name;
-          const items = WORKSPACE.phanCays.filter(p => p.tenCN === pickedName).map(p => {
-            const rem = p.conLai[CONV_DATA.workName];
-            const q = Number(rem !== undefined ? (rem > 0 ? rem : (unit==='ha'?p.dienTich:p.heSoPhan)) : (unit==='ha'?p.dienTich:p.heSoPhan));
-            return { maPhan:p.maPhan, tenCN:p.tenCN, lo:p.lo, phien:p.phien, qty:q, maxRem:q };
-          }).filter(x => x.maxRem > 0.001);
-          CONV_DATA.items = items;
-          if (items.length === 1) {
-            askStep('QTY', `${pickedName} còn phần ${items[0].maPhan} là ${items[0].maxRem} ${unit}. Hôm nay làm hết hay làm một phần ạ?`);
-          } else {
-            askStep('PHIEN', `${pickedName} có ${items.length} phần chưa xong. Báo cáo phiên nào hay tất cả ạ?`);
-          }
-        }
-      }
-      else if (CONV_STATE === 'PHIEN') {
-        if (!/tat ca|het|ca /.test(t)) {
-          const pm = t.match(/phien\s*([a-d])|\b([a-d])\b/);
-          if (pm) {
-            const ph = (pm[1] || pm[2]).toUpperCase();
-            const filtered = CONV_DATA.items.filter(x => String(x.phien).toUpperCase() === ph);
-            if (filtered.length) CONV_DATA.items = filtered;
-          }
-        }
-        const sumMax = CONV_DATA.items.reduce((s,x)=>s+x.maxRem, 0);
-        askStep('QTY', `Đã chọn ${CONV_DATA.items.length} phần, tổng còn ${sumMax.toFixed(2)} ${unit}. Hôm nay công nhân làm hết hay làm một phần ạ?`);
-      }
-      else if (CONV_STATE === 'QTY') {
-        let remainMsg = '';
-        if (/lam het|\bhet\b|xong het|du|100/.test(t) && !/khong|chua|nua/.test(t)) {
-          if (CONV_DATA.targetType === 'Lô') CONV_DATA.qty = CONV_DATA.maxQty;
-          else CONV_DATA.items.forEach(x => x.qty = x.maxRem);
-          remainMsg = 'hoàn thành 100%';
-        } else if (/nua|1\/2|50/.test(t)) {
-          if (CONV_DATA.targetType === 'Lô') {
-            CONV_DATA.qty = Number((CONV_DATA.maxQty / 2).toFixed(2));
-            remainMsg = `còn lại ${(CONV_DATA.maxQty - CONV_DATA.qty).toFixed(2)} ${unit} cho hôm sau`;
-          } else {
-            CONV_DATA.items.forEach(x => x.qty = Number((x.maxRem / 2).toFixed(2)));
-            const remS = CONV_DATA.items.reduce((s,x)=>s+(x.maxRem-x.qty), 0);
-            remainMsg = `còn lại ${remS.toFixed(2)} ${unit} cho hôm sau`;
-          }
-        } else {
-          const numText = t.replace(/phay|cham/g, '.').replace(',', '.');
-          const m = numText.match(/\d+(\.\d+)?/);
-          if (!m) {
-            askStep('QTY', 'Em chưa nghe rõ số lượng. Anh chị nói "Làm hết", "Một nửa", hoặc đọc con số như "0 phẩy 8" ạ!');
-            return;
-          }
-          const val = parseFloat(m[0]);
-          if (CONV_DATA.targetType === 'Lô' || CONV_DATA.workName === 'Xả cây KMC') {
-            CONV_DATA.qty = val;
-            const left = Math.max(0, Number((CONV_DATA.maxQty - val).toFixed(2)));
-            remainMsg = left > 0.001 ? `còn lại ${left} ${unit} cho hôm sau` : 'hoàn thành 100%';
-          } else {
-            // Gán số thực tế vào phần đầu tiên (hoặc chia nếu nhiều)
-            const it = CONV_DATA.items[0];
-            it.qty = Math.min(val, it.maxRem || val);
-            CONV_DATA.items = [it];
-            const left = Math.max(0, Number((it.maxRem - it.qty).toFixed(2)));
-            remainMsg = left > 0.001 ? `còn lại ${left} ${unit} cho hôm sau` : 'hoàn thành 100%';
-          }
-        }
-
-        const totalQty = CONV_DATA.targetType === 'Lô' || CONV_DATA.workName === 'Xả cây KMC'
-          ? Number(CONV_DATA.qty) : CONV_DATA.items.reduce((s,x)=>s+Number(x.qty), 0);
-        const label = CONV_DATA.targetType === 'Lô'
-          ? `Lô ${CONV_DATA.target}`
-          : `${CONV_DATA.items.map(x=>x.maPhan).join(', ')} (${CONV_DATA.items[0].tenCN})`;
-
-        askStep('CONFIRM', `Em nhắc lại: ${CONV_DATA.workName} — ${label}, số lượng hôm nay ${totalQty.toFixed(2)} ${unit} (${remainMsg}). Anh chị nói Đồng ý để gửi nhé!`);
-      }
-      else if (CONV_STATE === 'CONFIRM') {
-        if (/sua|doi|sai/.test(t)) {
-          askStep('QTY', 'Vâng, anh chị đọc lại số lượng đúng giúp em ạ!');
-          return;
-        }
-        if (/lam lai|khong|huy/.test(t)) {
-          askStep('WORK', 'Vâng, mình bắt đầu lại nhé. Hôm nay làm công việc gì ạ?');
-          return;
-        }
-        if (/dong y|gui|ok|dung|co|luu|xong/.test(t)) {
-          setOrb('speaking', '⏳ Đang gửi lên Google Sheets...');
-          let res;
-          if (CONV_DATA.targetType === 'Lô' || CONV_DATA.workName === 'Xả cây KMC') {
-            res = await apiPost('submitSingleWork', {
-              teamId:SESSION.teamId, leader:SESSION.leader, khung:CURRENT_KHUNG,
-              workName:CONV_DATA.workName, target: CONV_DATA.targetType==='Lô' ? CONV_DATA.target : CONV_DATA.items[0].maPhan,
-              qty:CONV_DATA.qty, subQty:CONV_DATA.subQty,
-              category: CONV_DATA.category || (CONV_DATA.workName==='Xả cây KMC'?'Lần 1':''),
-              note:'Báo cáo hội thoại giọng nói'
-            });
-          } else {
-            res = await apiPost('submitKhoanChieuBatch', {
-              teamId:SESSION.teamId, leader:SESSION.leader, khung:CURRENT_KHUNG,
-              workName:CONV_DATA.workName, items:CONV_DATA.items.map(x=>({ maPhan:x.maPhan, qty:x.qty })),
-              note:'Báo cáo hội thoại giọng nói'
-            });
-          }
-          await loadWorkspace(false);
-          askStep('MORE', `${res.ok ? 'Đã gửi báo cáo thành công!' : res.message} Anh chị có muốn báo cáo tiếp cho người khác không ạ?`);
-          return;
-        }
-        askStep('CONFIRM', 'Anh chị nói "Đồng ý" để gửi, hoặc "Sửa số lượng" nhé!');
-      }
-      else if (CONV_STATE === 'MORE') {
-        if (/co|tiep|them/.test(t)) {
-          CONV_DATA.items = []; CONV_DATA.target = '';
-          askStep('TARGET', `Vẫn công việc ${CONV_DATA.workName}. Công nhân hoặc lô tiếp theo là gì ạ?`);
-        } else {
-          stopConversation();
-          switchTab('tabReport', document.getElementById('navReport'));
-          toast('📋 Đây là bảng báo cáo hôm nay của Tổ — có sẵn nút Sửa nếu cần!');
-        }
-      }
     }
   </script>
 </body>
